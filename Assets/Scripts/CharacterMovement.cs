@@ -6,6 +6,7 @@ public class CharacterMovement : MonoBehaviour, IControllable
 	private CharacterController _characterController;
 	private Vector3 _movePosition;
 	private float _velocityY;
+	private Transform _transform;
 
 	[SerializeField] private float _speed;
 	[SerializeField] private float _jumpForce;
@@ -13,6 +14,7 @@ public class CharacterMovement : MonoBehaviour, IControllable
 
 	private void Awake()
 	{
+		_transform = transform;
 		_characterController = GetComponent<CharacterController>();
 	}
 
@@ -33,15 +35,18 @@ public class CharacterMovement : MonoBehaviour, IControllable
 			_velocityY -= _gravityForce * _gravityForce * Time.deltaTime;
 		}
 	}
+
 	private void ApplyMove()
 	{
-		Vector3 direction = new Vector3(_movePosition.x, _velocityY, _movePosition.y) * Time.deltaTime;
-		_characterController.Move(direction);
+		Vector3 direction = (_movePosition.x * _transform.right + _movePosition.y * _transform.forward) + new Vector3(0, _velocityY, 0);
+		_characterController.Move(direction * Time.deltaTime);
 	}
+
 	public void Move(Vector2 direction)
 	{
 		_movePosition = direction.normalized * _speed;
 	}
+
 	public void Jump()
 	{
 		if (_characterController.isGrounded)

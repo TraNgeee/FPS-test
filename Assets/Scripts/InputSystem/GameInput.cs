@@ -102,6 +102,15 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": true
                 },
                 {
+                    ""name"": ""Look"",
+                    ""type"": ""Value"",
+                    ""id"": ""83ddbcc1-5b08-483f-85b4-579e289f852f"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true
+                },
+                {
                     ""name"": ""Jump"",
                     ""type"": ""Button"",
                     ""id"": ""ab7bd7ad-fcdb-48d2-a25c-0efbd547861e"",
@@ -317,6 +326,17 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""action"": ""UseGrenade"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""29dd5825-9f95-4502-8a5b-7769a460a19e"",
+                    ""path"": ""<Mouse>/delta"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Look"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -387,6 +407,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
         // CharacterControll
         m_CharacterControll = asset.FindActionMap("CharacterControll", throwIfNotFound: true);
         m_CharacterControll_Move = m_CharacterControll.FindAction("Move", throwIfNotFound: true);
+        m_CharacterControll_Look = m_CharacterControll.FindAction("Look", throwIfNotFound: true);
         m_CharacterControll_Jump = m_CharacterControll.FindAction("Jump", throwIfNotFound: true);
         m_CharacterControll_Run = m_CharacterControll.FindAction("Run", throwIfNotFound: true);
         m_CharacterControll_FirstWeapon = m_CharacterControll.FindAction("FirstWeapon", throwIfNotFound: true);
@@ -476,6 +497,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_CharacterControll;
     private List<ICharacterControllActions> m_CharacterControllActionsCallbackInterfaces = new List<ICharacterControllActions>();
     private readonly InputAction m_CharacterControll_Move;
+    private readonly InputAction m_CharacterControll_Look;
     private readonly InputAction m_CharacterControll_Jump;
     private readonly InputAction m_CharacterControll_Run;
     private readonly InputAction m_CharacterControll_FirstWeapon;
@@ -499,6 +521,10 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "CharacterControll/Move".
         /// </summary>
         public InputAction @Move => m_Wrapper.m_CharacterControll_Move;
+        /// <summary>
+        /// Provides access to the underlying input action "CharacterControll/Look".
+        /// </summary>
+        public InputAction @Look => m_Wrapper.m_CharacterControll_Look;
         /// <summary>
         /// Provides access to the underlying input action "CharacterControll/Jump".
         /// </summary>
@@ -560,6 +586,9 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
             @Move.started += instance.OnMove;
             @Move.performed += instance.OnMove;
             @Move.canceled += instance.OnMove;
+            @Look.started += instance.OnLook;
+            @Look.performed += instance.OnLook;
+            @Look.canceled += instance.OnLook;
             @Jump.started += instance.OnJump;
             @Jump.performed += instance.OnJump;
             @Jump.canceled += instance.OnJump;
@@ -598,6 +627,9 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
             @Move.started -= instance.OnMove;
             @Move.performed -= instance.OnMove;
             @Move.canceled -= instance.OnMove;
+            @Look.started -= instance.OnLook;
+            @Look.performed -= instance.OnLook;
+            @Look.canceled -= instance.OnLook;
             @Jump.started -= instance.OnJump;
             @Jump.performed -= instance.OnJump;
             @Jump.canceled -= instance.OnJump;
@@ -734,6 +766,13 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMove(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Look" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnLook(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Jump" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

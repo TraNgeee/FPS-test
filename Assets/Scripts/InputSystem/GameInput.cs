@@ -181,6 +181,42 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""FirstAttack"",
+                    ""type"": ""Button"",
+                    ""id"": ""89e612b7-fa82-47f4-9aca-41fa63544e12"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""SecondAttack"",
+                    ""type"": ""Button"",
+                    ""id"": ""33568e86-23f7-4834-a111-b97a57e250e3"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Scope"",
+                    ""type"": ""Button"",
+                    ""id"": ""22f79f62-127f-4031-9f04-154e4edb822f"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Reload"",
+                    ""type"": ""Button"",
+                    ""id"": ""802f193d-d593-49b4-86b7-cdf3ca3f3724"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -337,6 +373,50 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""action"": ""Look"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""378d1f89-36c7-4ebb-bd79-fc74eb266445"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""FirstAttack"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""03eec9fe-803b-4dc6-983d-dc0169d6600b"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""SecondAttack"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1805a8a3-a647-45aa-b58a-0a2520aacd4c"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Scope"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""41bd41a8-00b3-464e-a917-acfd077dbc7b"",
+                    ""path"": ""<Keyboard>/r"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""Reload"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -416,6 +496,10 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
         m_CharacterControll_FourthWeapon = m_CharacterControll.FindAction("FourthWeapon", throwIfNotFound: true);
         m_CharacterControll_Interact = m_CharacterControll.FindAction("Interact", throwIfNotFound: true);
         m_CharacterControll_UseGrenade = m_CharacterControll.FindAction("UseGrenade", throwIfNotFound: true);
+        m_CharacterControll_FirstAttack = m_CharacterControll.FindAction("FirstAttack", throwIfNotFound: true);
+        m_CharacterControll_SecondAttack = m_CharacterControll.FindAction("SecondAttack", throwIfNotFound: true);
+        m_CharacterControll_Scope = m_CharacterControll.FindAction("Scope", throwIfNotFound: true);
+        m_CharacterControll_Reload = m_CharacterControll.FindAction("Reload", throwIfNotFound: true);
     }
 
     ~@GameInput()
@@ -506,6 +590,10 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_CharacterControll_FourthWeapon;
     private readonly InputAction m_CharacterControll_Interact;
     private readonly InputAction m_CharacterControll_UseGrenade;
+    private readonly InputAction m_CharacterControll_FirstAttack;
+    private readonly InputAction m_CharacterControll_SecondAttack;
+    private readonly InputAction m_CharacterControll_Scope;
+    private readonly InputAction m_CharacterControll_Reload;
     /// <summary>
     /// Provides access to input actions defined in input action map "CharacterControll".
     /// </summary>
@@ -557,6 +645,22 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "CharacterControll/UseGrenade".
         /// </summary>
         public InputAction @UseGrenade => m_Wrapper.m_CharacterControll_UseGrenade;
+        /// <summary>
+        /// Provides access to the underlying input action "CharacterControll/FirstAttack".
+        /// </summary>
+        public InputAction @FirstAttack => m_Wrapper.m_CharacterControll_FirstAttack;
+        /// <summary>
+        /// Provides access to the underlying input action "CharacterControll/SecondAttack".
+        /// </summary>
+        public InputAction @SecondAttack => m_Wrapper.m_CharacterControll_SecondAttack;
+        /// <summary>
+        /// Provides access to the underlying input action "CharacterControll/Scope".
+        /// </summary>
+        public InputAction @Scope => m_Wrapper.m_CharacterControll_Scope;
+        /// <summary>
+        /// Provides access to the underlying input action "CharacterControll/Reload".
+        /// </summary>
+        public InputAction @Reload => m_Wrapper.m_CharacterControll_Reload;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -613,6 +717,18 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
             @UseGrenade.started += instance.OnUseGrenade;
             @UseGrenade.performed += instance.OnUseGrenade;
             @UseGrenade.canceled += instance.OnUseGrenade;
+            @FirstAttack.started += instance.OnFirstAttack;
+            @FirstAttack.performed += instance.OnFirstAttack;
+            @FirstAttack.canceled += instance.OnFirstAttack;
+            @SecondAttack.started += instance.OnSecondAttack;
+            @SecondAttack.performed += instance.OnSecondAttack;
+            @SecondAttack.canceled += instance.OnSecondAttack;
+            @Scope.started += instance.OnScope;
+            @Scope.performed += instance.OnScope;
+            @Scope.canceled += instance.OnScope;
+            @Reload.started += instance.OnReload;
+            @Reload.performed += instance.OnReload;
+            @Reload.canceled += instance.OnReload;
         }
 
         /// <summary>
@@ -654,6 +770,18 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
             @UseGrenade.started -= instance.OnUseGrenade;
             @UseGrenade.performed -= instance.OnUseGrenade;
             @UseGrenade.canceled -= instance.OnUseGrenade;
+            @FirstAttack.started -= instance.OnFirstAttack;
+            @FirstAttack.performed -= instance.OnFirstAttack;
+            @FirstAttack.canceled -= instance.OnFirstAttack;
+            @SecondAttack.started -= instance.OnSecondAttack;
+            @SecondAttack.performed -= instance.OnSecondAttack;
+            @SecondAttack.canceled -= instance.OnSecondAttack;
+            @Scope.started -= instance.OnScope;
+            @Scope.performed -= instance.OnScope;
+            @Scope.canceled -= instance.OnScope;
+            @Reload.started -= instance.OnReload;
+            @Reload.performed -= instance.OnReload;
+            @Reload.canceled -= instance.OnReload;
         }
 
         /// <summary>
@@ -829,5 +957,33 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnUseGrenade(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "FirstAttack" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnFirstAttack(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SecondAttack" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSecondAttack(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Scope" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnScope(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Reload" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnReload(InputAction.CallbackContext context);
     }
 }

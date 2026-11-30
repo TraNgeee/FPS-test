@@ -653,8 +653,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterMovement
   _speed: 10
-  _jumpForce: 20
-  _gravityForce: -9.8
+  _jumpHeight: 2
+  _timeToApex: 0.35
+  _fallMultiplier: 2
 --- !u!143 &1088390788
 CharacterController:
   m_ObjectHideFlags: 0

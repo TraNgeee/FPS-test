@@ -25,6 +25,7 @@ public class WeaponController : MonoBehaviour
 	{
 		_gameInput.CharacterControll.FirstAttack.performed -= Shoot;
 		_gameInput.CharacterControll.Reload.performed -= Reload;
+		_gameInput.Disable();
 	}
 	private void Shoot(InputAction.CallbackContext context)
 	{

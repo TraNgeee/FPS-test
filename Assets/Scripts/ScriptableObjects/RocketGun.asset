@@ -22,4 +22,4 @@ MonoBehaviour:
   _projectilePrefab: {fileID: 2074175961239639606, guid: 80f70c2aa8773c8488bca42f6bcbac86, type: 3}
   _projectileSpeed: 5
   _explosionSize: 3
-  _projectileLivetime: 20
+  _projectileLivetime: 5

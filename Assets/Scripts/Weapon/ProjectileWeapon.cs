@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEngine.Pool;
 
 public class ProjectileWeapon : Weapon
 {
 	private ProjectileWeaponData _projectileData => _data as ProjectileWeaponData;
+	private ObjectPool<Projectile> _projectilePool;
 
 	[SerializeField] private Transform _muzzlePoint;
 
@@ -13,6 +15,35 @@ public class ProjectileWeapon : Weapon
 			Debug.LogError("В оружие засунуты данные не от ProjectileWeaponData!");
 			return;
 		}
+		if (_projectileData.ProjectilePrefab == null)
+		{
+			Debug.LogError("На оружии не весит префаб снаряда");
+		}
+
+		_projectilePool = new ObjectPool<Projectile>(
+			createFunc: () =>
+			{
+				var projectile = Instantiate(_projectileData.ProjectilePrefab.GetComponent<Projectile>());
+				projectile.OnExploded += ReturnBullet;
+				return projectile;
+			},
+			actionOnGet: (obj) => obj.gameObject.SetActive(true),
+			actionOnRelease: (obj) => obj.gameObject.SetActive(false),
+			actionOnDestroy: (obj) =>
+			{
+			if (obj != null) obj.OnExploded -= ReturnBullet;
+				Destroy(obj.gameObject);
+			},
+			collectionCheck: true,
+			defaultCapacity: 10,
+			maxSize: 32
+		);
+	}
+
+	private void ReturnBullet(Projectile bullet)
+	{
+		bullet.Shutdown();
+		_projectilePool.Release(bullet);
 	}
 
 	public override void Shoot()
@@ -26,11 +57,13 @@ public class ProjectileWeapon : Weapon
 
 		Ray ray = Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0));
 
-		GameObject bullet = Instantiate(_projectileData.ProjectilePrefab, _muzzlePoint.position, Quaternion.LookRotation(ray.direction));
+		Projectile bullet = _projectilePool.Get();
 
-		if (bullet.TryGetComponent(out Projectile projectile))
-		{
-			projectile.Setup(ray.direction, _projectileData);
-		}
+		bullet.transform.SetPositionAndRotation(
+			_muzzlePoint.position,
+			Quaternion.LookRotation(ray.direction)
+		);
+		
+		bullet.Setup(ray.direction, _projectileData);
 	}
 }

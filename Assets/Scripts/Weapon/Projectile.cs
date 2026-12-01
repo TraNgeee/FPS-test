@@ -1,6 +1,7 @@
 using UnityEngine;
+using System;
 
-[RequireComponent (typeof(Rigidbody))]
+[RequireComponent(typeof(Rigidbody))]
 public class Projectile : MonoBehaviour
 {
 	private float _damage;
@@ -13,6 +14,8 @@ public class Projectile : MonoBehaviour
 	private Rigidbody _rb;
 
 	[SerializeField] private static bool RenderExplosion;
+
+	public event Action<Projectile> OnExploded;
 
 	private void Awake()
 	{
@@ -39,8 +42,6 @@ public class Projectile : MonoBehaviour
 		}
 	}
 
-
-
 	private void Explosion()
 	{
 		Collider[] colliders = Physics.OverlapSphere(transform.position, _explosionSize, _layerMask);
@@ -53,7 +54,7 @@ public class Projectile : MonoBehaviour
 			}
 		}
 
-		Destroy(gameObject);
+		OnExploded?.Invoke(this);
 	}
 
 	public void Setup(Vector3 direction, ProjectileWeaponData data)
@@ -65,5 +66,11 @@ public class Projectile : MonoBehaviour
 		_isSetup = true;
 
 		_rb.linearVelocity = direction * data.ProjectileSpeed;
+	}
+
+	public void Shutdown()
+	{
+		_isSetup = false;
+		_rb.linearVelocity = Vector3.zero;
 	}
 }

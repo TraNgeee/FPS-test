@@ -132,7 +132,7 @@ GameObject:
   - component: {fileID: 121959414}
   - component: {fileID: 121959413}
   - component: {fileID: 121959417}
-  m_Layer: 0
+  m_Layer: 4
   m_Name: Enemy (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -227,7 +227,7 @@ Transform:
   m_GameObject: {fileID: 121959412}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.43, y: 1, z: 6.22}
+  m_LocalPosition: {x: -8.43, y: 1, z: 3.37}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -885,8 +885,6 @@ GameObject:
   - component: {fileID: 1088390788}
   - component: {fileID: 1088390787}
   - component: {fileID: 1088390793}
-  - component: {fileID: 1088390795}
-  - component: {fileID: 1088390794}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -952,7 +950,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -1042,32 +1040,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3749056c155f7394a807afec821ed6f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterControll
---- !u!114 &1088390794
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1088390785}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a98eb48f86426474f91c1e66a08a3c0a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponController
---- !u!114 &1088390795
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1088390785}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c59b0279ed9b75e489238e3d88fe639b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectileWeapon
-  _data: {fileID: 11400000, guid: 41de4eee8abcb2e439b053352cc93e3e, type: 2}
-  _muzzlePoint: {fileID: 1088390792}
 --- !u!1 &1835808903
 GameObject:
   m_ObjectHideFlags: 0
@@ -1176,7 +1148,7 @@ Transform:
   m_GameObject: {fileID: 1835808903}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.85, y: 1, z: -7.64}
+  m_LocalPosition: {x: -7.41, y: 1, z: -1.13}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

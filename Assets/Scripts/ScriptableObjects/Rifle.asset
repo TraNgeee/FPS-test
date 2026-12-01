@@ -9,19 +9,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f1831062ce18e14097cc2b8dd6c0ae8, type: 3}
+  m_Script: {fileID: 11500000, guid: fdfaaba0a4e488c4e822cc48a359fc49, type: 3}
   m_Name: Rifle
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  _weaponName: Rifle
-  _maxAmmo: 30
-  _damage: 15
-  _fireRange: 100
-  _shotCount: 1
-  _rateOfFire: 0.1
-  _spreadFactor: 0.1
+  m_EditorClassIdentifier: Assembly-CSharp::RayCastWeaponData
+  _weaponName: 
+  _maxAmmo: 0
+  _damage: 0
+  _rateOfFire: 0
   _layerMask:
     serializedVersion: 2
     m_Bits: 0
-  _isProjectile: 0
-  _projectilePrefab: {fileID: 0}
-  _explosionSize: 0
+  _fireRange: 0
+  _shotCount: 0
+  _spreadFactor: 0

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bd5e7d600fa6f54b8a41297f6d3f151, type: 3}
+  m_Name: RocketGun
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileWeaponData
+  _weaponName: Rocket Gun
+  _maxAmmo: 1
+  _damage: 30
+  _rateOfFire: 0.3
+  _layerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _projectilePrefab: {fileID: 2074175961239639606, guid: 80f70c2aa8773c8488bca42f6bcbac86, type: 3}
+  _projectileSpeed: 5
+  _explosionSize: 3
+  _projectileLivetime: 20

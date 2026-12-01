@@ -3,7 +3,7 @@ using UnityEngine;
 public abstract class Weapon : MonoBehaviour
 {
 	[SerializeField] protected WeaponData _data;
-	protected int _currentAmmo;
+	protected int _currentAmmo = 20;
 	protected int _spareAmmo;
 
 	public abstract void Shoot();

@@ -26,6 +26,7 @@ public class CharacterControll : MonoBehaviour
 	private void OnDisable()
 	{
 		_gameInput.CharacterControll.Jump.performed -= JumpPerform;
+		_gameInput.Disable();
 	}
 
 	private void JumpPerform(InputAction.CallbackContext context)

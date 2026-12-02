@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdfaaba0a4e488c4e822cc48a359fc49, type: 3}
+  m_Name: ShotGun
+  m_EditorClassIdentifier: Assembly-CSharp::RayCastWeaponData
+  _weaponName: Shotgun
+  _maxAmmo: 8
+  _damage: 15
+  _rateOfFire: 1
+  _layerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  _fireRange: 10
+  _shotCount: 5
+  _spreadFactor: 0.4

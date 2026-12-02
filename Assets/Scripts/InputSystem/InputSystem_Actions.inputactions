@@ -43,6 +43,24 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "NextWeapon",
+                    "type": "Button",
+                    "id": "a764e12c-d9ca-407c-ae49-1e0468434794",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PreviousWeapon",
+                    "type": "Button",
+                    "id": "82cc60b6-04a3-4907-b476-b0ee3e69d3bd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "FirstWeapon",
                     "type": "Button",
                     "id": "baceed43-5275-485a-81f6-acea014d3124",
@@ -258,7 +276,7 @@
                 {
                     "name": "",
                     "id": "95d05ba2-bab1-43e5-8ecf-f3bac1de360f",
-                    "path": "<Keyboard>/e",
+                    "path": "<Keyboard>/f",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -329,6 +347,50 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "Reload",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9fedb908-68af-4899-a935-7dbdd7958756",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "NextWeapon",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "0b50ec4d-3c3b-4354-b7ab-ec20bcc459b9",
+                    "path": "<Mouse>/scroll/y",
+                    "interactions": "Press(pressPoint=0.1)",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "NextWeapon",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ab86ffef-10dd-4c84-9534-a967c70f145c",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "PreviousWeapon",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "65cfadcc-ae7d-4985-beb0-e83f8dda8ebc",
+                    "path": "<Mouse>/scroll/y",
+                    "interactions": "Press(pressPoint=0.1)",
+                    "processors": "Invert",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "PreviousWeapon",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

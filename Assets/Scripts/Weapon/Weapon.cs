@@ -3,12 +3,32 @@ using UnityEngine;
 public abstract class Weapon : MonoBehaviour
 {
 	[SerializeField] protected WeaponData _data;
-	protected int _currentAmmo = 20;
-	protected int _spareAmmo;
+	protected int _currentAmmo;
+	protected int _spareAmmo = 10;
 
-	public abstract void Shoot();
+	private float _timeForNextShoot = 0;
 
-	public void TryReload()
+	private void Update()
+	{
+		_timeForNextShoot -= Time.deltaTime;
+	}
+	protected abstract void Shoot();
+
+	public virtual void TryShoot()
+	{
+		if (_timeForNextShoot > 0) return;
+
+		if (_currentAmmo > 0)
+		{
+			_currentAmmo--;
+			_timeForNextShoot = 1f / _data.RateOfFire; //–ассчет выстрелов в секунду (секунда /  ол-во выстрелов в секунду)
+			Shoot();
+		}
+		else
+			Reload();
+	}
+
+	public virtual void Reload()
 	{
 		if (_currentAmmo == _data.MaxAmmo || _spareAmmo <= 0)
 		{
@@ -25,5 +45,26 @@ public abstract class Weapon : MonoBehaviour
 			_currentAmmo += _spareAmmo;
 			_spareAmmo = 0;
 		}
+	}
+
+	public void OnEquip()
+	{
+		gameObject.SetActive(true);
+	}
+
+	public void OnUnequip()
+	{
+		gameObject.SetActive(false);
+	}
+
+	public void PickUpAmmo(int count)
+	{
+		if (count <= 0)
+		{
+			Debug.LogError(" ол-во патронов не может быть отрицательным или равным нулю");
+			return;
+		}
+
+		_spareAmmo += count;
 	}
 }

@@ -2,10 +2,13 @@ using UnityEngine;
 
 public class RaycastWeapon : Weapon
 {
-	private  RayCastWeaponData _raycastData => _data as RayCastWeaponData;
+	private RayCastWeaponData _raycastData => _data as RayCastWeaponData;
+
+	private Camera _camera;
 
 	private void Awake()
 	{
+		_camera = Camera.main;
 		if (_raycastData == null)
 		{
 			Debug.LogError("В оружие засунуты данные не от RaycastWeaponData!");
@@ -14,9 +17,9 @@ public class RaycastWeapon : Weapon
 	}
 	private void PerformAttack()
 	{
-		Transform camTransform = Camera.main.transform;
+		Transform camTransform = _camera.transform;
 
-		Ray ray = Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0));
+		Ray ray = _camera.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0));
 
 		Vector2 spread = Random.insideUnitCircle * _raycastData.SpreadFactor;
 		Vector3 direction = ray.direction
@@ -36,17 +39,11 @@ public class RaycastWeapon : Weapon
 		}
 	}
 
-	public override void Shoot()
+	protected override void Shoot()
 	{
-		if (_currentAmmo > 0)
+		for (int i = 0; i < _raycastData.ShotCount; i++)
 		{
-			_currentAmmo--;
-			for (int i = 0; i < _raycastData.ShotCount; i++)
-			{
-				PerformAttack();
-			}
+			PerformAttack();
 		}
-		else
-		TryReload();
 	}
 }

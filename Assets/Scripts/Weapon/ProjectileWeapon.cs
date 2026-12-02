@@ -5,11 +5,14 @@ public class ProjectileWeapon : Weapon
 {
 	private ProjectileWeaponData _projectileData => _data as ProjectileWeaponData;
 	private ObjectPool<Projectile> _projectilePool;
+	private Camera _camera;
 
 	[SerializeField] private Transform _muzzlePoint;
 
 	private void Awake()
 	{
+		_camera = Camera.main;
+
 		if (_projectileData == null)
 		{
 			Debug.LogError("В оружие засунуты данные не от ProjectileWeaponData!");
@@ -46,16 +49,9 @@ public class ProjectileWeapon : Weapon
 		_projectilePool.Release(bullet);
 	}
 
-	public override void Shoot()
+	protected override void Shoot()
 	{
-		if (_currentAmmo <= 0)
-		{
-			TryReload();
-			return;
-		}
-		_currentAmmo--;
-
-		Ray ray = Camera.main.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0));
+		Ray ray = _camera.ScreenPointToRay(new Vector3(Screen.width / 2f, Screen.height / 2f, 0));
 
 		Projectile bullet = _projectilePool.Get();
 
@@ -65,5 +61,11 @@ public class ProjectileWeapon : Weapon
 		);
 		
 		bullet.Setup(ray.direction, _projectileData);
+	}
+
+	public override void Reload()
+	{
+		base.Reload();
+
 	}
 }

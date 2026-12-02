@@ -129,6 +129,24 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""NextWeapon"",
+                    ""type"": ""Button"",
+                    ""id"": ""a764e12c-d9ca-407c-ae49-1e0468434794"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PreviousWeapon"",
+                    ""type"": ""Button"",
+                    ""id"": ""82cc60b6-04a3-4907-b476-b0ee3e69d3bd"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""FirstWeapon"",
                     ""type"": ""Button"",
                     ""id"": ""baceed43-5275-485a-81f6-acea014d3124"",
@@ -344,7 +362,7 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""95d05ba2-bab1-43e5-8ecf-f3bac1de360f"",
-                    ""path"": ""<Keyboard>/e"",
+                    ""path"": ""<Keyboard>/f"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
@@ -415,6 +433,50 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
                     ""action"": ""Reload"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""9fedb908-68af-4899-a935-7dbdd7958756"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""NextWeapon"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0b50ec4d-3c3b-4354-b7ab-ec20bcc459b9"",
+                    ""path"": ""<Mouse>/scroll/y"",
+                    ""interactions"": ""Press(pressPoint=0.1)"",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""NextWeapon"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ab86ffef-10dd-4c84-9534-a967c70f145c"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""PreviousWeapon"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""65cfadcc-ae7d-4985-beb0-e83f8dda8ebc"",
+                    ""path"": ""<Mouse>/scroll/y"",
+                    ""interactions"": ""Press(pressPoint=0.1)"",
+                    ""processors"": ""Invert"",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""PreviousWeapon"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -490,6 +552,8 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
         m_CharacterControll_Look = m_CharacterControll.FindAction("Look", throwIfNotFound: true);
         m_CharacterControll_Jump = m_CharacterControll.FindAction("Jump", throwIfNotFound: true);
         m_CharacterControll_Run = m_CharacterControll.FindAction("Run", throwIfNotFound: true);
+        m_CharacterControll_NextWeapon = m_CharacterControll.FindAction("NextWeapon", throwIfNotFound: true);
+        m_CharacterControll_PreviousWeapon = m_CharacterControll.FindAction("PreviousWeapon", throwIfNotFound: true);
         m_CharacterControll_FirstWeapon = m_CharacterControll.FindAction("FirstWeapon", throwIfNotFound: true);
         m_CharacterControll_SecondWeapon = m_CharacterControll.FindAction("SecondWeapon", throwIfNotFound: true);
         m_CharacterControll_ThirdWeapon = m_CharacterControll.FindAction("ThirdWeapon", throwIfNotFound: true);
@@ -584,6 +648,8 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_CharacterControll_Look;
     private readonly InputAction m_CharacterControll_Jump;
     private readonly InputAction m_CharacterControll_Run;
+    private readonly InputAction m_CharacterControll_NextWeapon;
+    private readonly InputAction m_CharacterControll_PreviousWeapon;
     private readonly InputAction m_CharacterControll_FirstWeapon;
     private readonly InputAction m_CharacterControll_SecondWeapon;
     private readonly InputAction m_CharacterControll_ThirdWeapon;
@@ -621,6 +687,14 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "CharacterControll/Run".
         /// </summary>
         public InputAction @Run => m_Wrapper.m_CharacterControll_Run;
+        /// <summary>
+        /// Provides access to the underlying input action "CharacterControll/NextWeapon".
+        /// </summary>
+        public InputAction @NextWeapon => m_Wrapper.m_CharacterControll_NextWeapon;
+        /// <summary>
+        /// Provides access to the underlying input action "CharacterControll/PreviousWeapon".
+        /// </summary>
+        public InputAction @PreviousWeapon => m_Wrapper.m_CharacterControll_PreviousWeapon;
         /// <summary>
         /// Provides access to the underlying input action "CharacterControll/FirstWeapon".
         /// </summary>
@@ -699,6 +773,12 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
             @Run.started += instance.OnRun;
             @Run.performed += instance.OnRun;
             @Run.canceled += instance.OnRun;
+            @NextWeapon.started += instance.OnNextWeapon;
+            @NextWeapon.performed += instance.OnNextWeapon;
+            @NextWeapon.canceled += instance.OnNextWeapon;
+            @PreviousWeapon.started += instance.OnPreviousWeapon;
+            @PreviousWeapon.performed += instance.OnPreviousWeapon;
+            @PreviousWeapon.canceled += instance.OnPreviousWeapon;
             @FirstWeapon.started += instance.OnFirstWeapon;
             @FirstWeapon.performed += instance.OnFirstWeapon;
             @FirstWeapon.canceled += instance.OnFirstWeapon;
@@ -752,6 +832,12 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
             @Run.started -= instance.OnRun;
             @Run.performed -= instance.OnRun;
             @Run.canceled -= instance.OnRun;
+            @NextWeapon.started -= instance.OnNextWeapon;
+            @NextWeapon.performed -= instance.OnNextWeapon;
+            @NextWeapon.canceled -= instance.OnNextWeapon;
+            @PreviousWeapon.started -= instance.OnPreviousWeapon;
+            @PreviousWeapon.performed -= instance.OnPreviousWeapon;
+            @PreviousWeapon.canceled -= instance.OnPreviousWeapon;
             @FirstWeapon.started -= instance.OnFirstWeapon;
             @FirstWeapon.performed -= instance.OnFirstWeapon;
             @FirstWeapon.canceled -= instance.OnFirstWeapon;
@@ -915,6 +1001,20 @@ public partial class @GameInput: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnRun(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "NextWeapon" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnNextWeapon(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PreviousWeapon" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPreviousWeapon(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "FirstWeapon" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

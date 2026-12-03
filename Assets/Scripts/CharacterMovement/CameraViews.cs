@@ -11,7 +11,7 @@ public class CameraViews : MonoBehaviour
 		_camera = Camera.main;	
 	}
 
-	private void Update()
+	private void LateUpdate()
 	{
 		_camera.transform.rotation = _cameraView.transform.rotation;
 		_camera.transform.position = _cameraView.transform.position;

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -6,7 +5,6 @@ using UnityEngine.InputSystem;
 public class WeaponController : MonoBehaviour
 {
 	[SerializeField] private List<Weapon> _weapons;
-	private Transform _weaponHolder;
 	private Weapon _currentWeapon;
 	private int _weaponIndex;
 	private bool _isShooting = false;
@@ -16,14 +14,11 @@ public class WeaponController : MonoBehaviour
 	private void Awake()
 	{
 		_gameInput = new GameInput();
-		_weaponHolder = GetComponent<Transform>();
 
 		if (_weapons.Count > 0)
 		{
 			for (int i = 0; i < _weapons.Count; i++)
 			{
-				_weapons[i].transform.position = _weaponHolder.position;
-				_weapons[i].transform.rotation = _weaponHolder.rotation;
 				_weapons[i].OnUnequip();
 			}
 			_weaponIndex = 0;
@@ -67,6 +62,7 @@ public class WeaponController : MonoBehaviour
 	private void EndShoot(InputAction.CallbackContext context)
 	{
 		_isShooting = false;
+		_currentWeapon.EndShoot();
 	}
 
 	private void Reload(InputAction.CallbackContext context)

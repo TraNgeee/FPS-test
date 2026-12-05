@@ -15,7 +15,7 @@ MonoBehaviour:
   _weaponName: SMG
   _maxAmmo: 30
   _damage: 15
-  _rateOfFire: 0.1
+  _rateOfFire: 40
   _layerMask:
     serializedVersion: 2
     m_Bits: 4294967295

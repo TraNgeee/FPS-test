@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4aa0ba92a49a73d4188fd5a5a122a03d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.0311198
+      value: -1.05
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4aa0ba92a49a73d4188fd5a5a122a03d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 2.66
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4aa0ba92a49a73d4188fd5a5a122a03d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.7064009
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4aa0ba92a49a73d4188fd5a5a122a03d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -26,15 +26,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4aa0ba92a49a73d4188fd5a5a122a03d, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4aa0ba92a49a73d4188fd5a5a122a03d, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4aa0ba92a49a73d4188fd5a5a122a03d, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4aa0ba92a49a73d4188fd5a5a122a03d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -51,6 +51,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 4aa0ba92a49a73d4188fd5a5a122a03d, type: 3}
       propertyPath: m_Name
       value: Rifle_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4aa0ba92a49a73d4188fd5a5a122a03d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

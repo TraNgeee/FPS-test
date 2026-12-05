@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent (typeof(Animator))]
 public abstract class Weapon : MonoBehaviour
 {
 	[SerializeField] protected WeaponData _data;
@@ -8,11 +9,25 @@ public abstract class Weapon : MonoBehaviour
 
 	private float _timeForNextShoot = 0;
 
+	private Animator _animator;
+	private static readonly int FireHash = Animator.StringToHash("Fire");
+	private static readonly int FireSpeedHash = Animator.StringToHash("FireSpeed");
+
+	private void Start()
+	{
+		_animator = GetComponent<Animator>();
+	}
+
 	private void Update()
 	{
 		_timeForNextShoot -= Time.deltaTime;
 	}
-	protected abstract void Shoot();
+
+	protected virtual void Shoot()
+	{
+		_animator.Play(FireHash, 0, 0f);
+		_animator.SetBool("Fire", true);
+	}
 
 	public virtual void TryShoot()
 	{
@@ -25,7 +40,13 @@ public abstract class Weapon : MonoBehaviour
 			Shoot();
 		}
 		else
+			EndShoot();
 			Reload();
+	}
+
+	public void EndShoot()
+	{
+		_animator.SetBool("Fire", false);
 	}
 
 	public virtual void Reload()

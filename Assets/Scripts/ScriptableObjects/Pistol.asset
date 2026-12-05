@@ -15,7 +15,7 @@ MonoBehaviour:
   _weaponName: Pistol
   _maxAmmo: 7
   _damage: 15
-  _rateOfFire: 12
+  _rateOfFire: 2
   _layerMask:
     serializedVersion: 2
     m_Bits: 4294967295

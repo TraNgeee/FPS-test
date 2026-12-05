@@ -15,7 +15,7 @@ MonoBehaviour:
   _weaponName: Rifle
   _maxAmmo: 30
   _damage: 40
-  _rateOfFire: 0
+  _rateOfFire: 10
   _layerMask:
     serializedVersion: 2
     m_Bits: 4294967295

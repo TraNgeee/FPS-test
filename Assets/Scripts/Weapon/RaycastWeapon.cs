@@ -3,7 +3,6 @@ using UnityEngine;
 public class RaycastWeapon : Weapon
 {
 	private RayCastWeaponData _raycastData => _data as RayCastWeaponData;
-
 	private Camera _camera;
 
 	private void Awake()
@@ -41,6 +40,7 @@ public class RaycastWeapon : Weapon
 
 	protected override void Shoot()
 	{
+		base.Shoot();
 		for (int i = 0; i < _raycastData.ShotCount; i++)
 		{
 			PerformAttack();
